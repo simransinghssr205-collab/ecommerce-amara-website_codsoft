@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMARA — Dressed like it's already yours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241f2b;
+    --plum:#5c2a42;
+    --blush:#d9a8a0;
+    --sage:#8a9180;
+    --sand:#e9ded0;
+    --paper:#f8f4ee;
+    --line: rgba(36,31,43,0.13);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Work Sans', sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Cormorant Garamond', serif; font-weight:500; margin:0; }
+  .italic{ font-style:italic; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.08em; text-transform:uppercase; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  :focus-visible{ outline:2px solid var(--plum); outline-offset:3px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(248,244,238,0.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:20px 36px; max-width:1280px; margin:0 auto; }
+  .logo{ font-family:'Cormorant Garamond', serif; font-size:26px; letter-spacing:0.08em; }
+  .navlinks{ display:flex; gap:34px; }
+  .navlinks a{ font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; font-family:'IBM Plex Mono', monospace; position:relative; padding-bottom:4px; }
+  .navlinks a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--plum); transition:width .25s ease; }
+  .navlinks a:hover::after{ width:100%; }
+  .bag-btn{
+    background:none; border:1px solid var(--ink); border-radius:2px; padding:9px 18px;
+    font-size:12px; font-family:'IBM Plex Mono',monospace; display:flex; align-items:center; gap:9px;
+  }
+  .bag-count{ background:var(--plum); color:var(--paper); border-radius:50%; width:17px; height:17px; font-size:10.5px; display:flex; align-items:center; justify-content:center; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:160px 36px 100px; max-width:1280px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;
+  }
+  .eyebrow{ font-size:12px; color:var(--plum); margin-bottom:20px; display:block; }
+  .hero h1{ font-size:clamp(46px, 5.8vw, 82px); line-height:1.02; }
+  .hero p{ font-size:17px; line-height:1.65; color:#4d4650; max-width:430px; margin-top:24px; }
+  .hero-ctas{ display:flex; gap:22px; margin-top:38px; align-items:center; }
+  .cta-primary{ background:var(--ink); color:var(--paper); padding:15px 30px; border-radius:2px; font-size:12.5px; font-family:'IBM Plex Mono',monospace; letter-spacing:0.08em; border:none; transition:background .2s ease; }
+  .cta-primary:hover{ background:var(--plum); }
+  .cta-secondary{ font-size:12.5px; font-family:'IBM Plex Mono',monospace; letter-spacing:0.06em; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+
+  /* ---- 3D TURNTABLE (signature) ---- */
+  .stage{ position:relative; height:540px; display:flex; align-items:center; justify-content:center; perspective:1400px; }
+  .turntable{
+    position:relative; width:240px; height:420px; transform-style:preserve-3d;
+    animation:spin 26s linear infinite; cursor:grab;
+  }
+  .turntable.dragging{ animation-play-state:paused; }
+  .turntable:active{ cursor:grabbing; }
+  @keyframes spin{ from{ transform:rotateY(0);} to{ transform:rotateY(360deg);} }
+
+  .panel{ position:absolute; backface-visibility:hidden; box-shadow:0 20px 45px -18px rgba(36,31,43,0.4); background-size:cover; background-position:center top; }
+  .panel.has-photo{ background-image:var(--photo); }
+  .panel.bodice.has-photo, .panel.skirt.has-photo{ background-image:var(--photo); background-color:var(--p1); }
+  /* bodice */
+  .panel.bodice{
+    width:150px; height:150px; left:45px; top:0;
+    background:linear-gradient(160deg, var(--p1), var(--p2));
+    clip-path:polygon(20% 0, 80% 0, 100% 30%, 78% 100%, 22% 100%, 0 30%);
+    transform:translateZ(14px);
+  }
+  /* skirt flare */
+  .panel.skirt{
+    width:240px; height:270px; left:0; top:140px;
+    background:linear-gradient(170deg, var(--p2), var(--p1));
+    clip-path:polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    transform:translateZ(-6px);
+  }
+  /* front sash accent */
+  .panel.sash{
+    width:150px; height:24px; left:45px; top:150px;
+    background:var(--sash);
+    transform:translateZ(20px);
+    opacity:0.85;
+  }
+  .panel.tag{
+    left:50%; top:400px; transform:translateX(-50%) translateZ(30px);
+    background:rgba(248,244,238,0.94); color:var(--ink);
+    padding:8px 14px; font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+    white-space:nowrap; box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  }
+  .stage-hint{ position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8a8478; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:17px 0; overflow:hidden; white-space:nowrap; }
+  .marquee-track{ display:inline-block; animation:marquee 30s linear infinite; }
+  .marquee span{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.06em; padding:0 30px; display:inline-block; }
+  @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ---------- SHOP ---------- */
+  .shop{ padding:110px 36px 40px; max-width:1280px; margin:0 auto; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:46px; }
+  .section-head h2{ font-size:clamp(32px,3.8vw,50px); }
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tab{ padding:8px 17px; border:1px solid var(--line); border-radius:2px; font-family:'IBM Plex Mono',monospace; font-size:12px; background:none; color:var(--ink); }
+  .tab.active{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+
+  .grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:30px; }
+  .card{ perspective:1200px; height:430px; }
+  .card-flip{ position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.4,.2,.2,1); }
+  .card:hover .card-flip, .card.flipped .card-flip{ transform:rotateY(180deg); }
+  .face{ position:absolute; inset:0; backface-visibility:hidden; border:1px solid var(--line); border-radius:2px; background:var(--paper); overflow:hidden; }
+  .face.back{ transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:space-between; padding:24px; }
+  .swatch{ height:300px; position:relative; background:linear-gradient(155deg, var(--sg1), var(--sg2)); background-size:cover; background-position:center; }
+  .swatch.has-photo{ background-image:var(--photo); }
+  .swatch::after{ content:''; position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,0.2), transparent 45%); }
+  .card-body{ padding:18px 20px 22px; }
+  .card-cat{ font-size:11px; color:var(--plum); margin-bottom:6px; }
+  .card-name{ font-size:19px; margin-bottom:6px; }
+  .card-row{ display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+  .card-price{ font-family:'IBM Plex Mono',monospace; font-size:13.5px; }
+  .add-btn{ background:none; border:1px solid var(--ink); border-radius:2px; padding:8px 15px; font-size:11px; font-family:'IBM Plex Mono',monospace; transition:background .2s ease, color .2s ease; }
+  .add-btn:hover{ background:var(--ink); color:var(--paper); }
+  .back-title{ font-size:20px; margin-bottom:10px; }
+  .back-desc{ font-size:13.5px; line-height:1.6; color:#4d4650; }
+  .back-meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8a8478; margin-top:14px; }
+  .flip-hint{ position:absolute; top:14px; right:14px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:rgba(255,255,255,0.85); letter-spacing:0.05em; }
+
+  /* ---------- STORY ---------- */
+  .story{ padding:130px 36px; max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .story h2{ font-size:clamp(30px,3.6vw,46px); margin-bottom:22px; }
+  .story p{ line-height:1.75; color:#4d4650; font-size:15.5px; margin-bottom:16px; max-width:460px; }
+  .lookbook{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .look-chip{ height:150px; border-radius:2px; position:relative; overflow:hidden; box-shadow:0 16px 30px -14px rgba(36,31,43,0.3); transition:transform .3s ease; }
+  .look-chip:hover{ transform:translateY(-6px); }
+  .look-chip span{ position:absolute; bottom:9px; left:11px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:rgba(255,255,255,0.92); letter-spacing:0.05em; }
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{ background:var(--ink); color:var(--paper); padding:100px 36px; text-align:center; }
+  .newsletter h2{ font-size:clamp(30px,4.2vw,48px); color:var(--paper); margin-bottom:16px; }
+  .newsletter p{ color:#bdb4c0; margin-bottom:34px; }
+  .nl-form{ display:flex; justify-content:center; gap:10px; max-width:430px; margin:0 auto; }
+  .nl-form input{ flex:1; padding:14px 17px; border-radius:2px; border:1px solid #4d4650; background:transparent; color:var(--paper); font-family:'IBM Plex Mono',monospace; font-size:13px; }
+  .nl-form input::placeholder{ color:#8a8090; }
+  .nl-form button{ background:var(--paper); color:var(--ink); border:none; border-radius:2px; padding:14px 24px; font-family:'IBM Plex Mono',monospace; font-size:13px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:50px 36px; }
+  .foot-grid{ max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:#786f78; }
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{ position:fixed; inset:0; background:rgba(36,31,43,0.4); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:200; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; height:100%; width:410px; max-width:88vw; background:var(--paper); z-index:201; transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; box-shadow:-20px 0 50px rgba(0,0,0,0.15); }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; justify-content:space-between; align-items:center; padding:24px 26px; border-bottom:1px solid var(--line); }
+  .drawer-head h3{ font-size:22px; }
+  .close-btn{ background:none; border:none; font-size:24px; line-height:1; color:var(--ink); }
+  .drawer-items{ flex:1; overflow-y:auto; padding:10px 26px; }
+  .drawer-item{ display:flex; gap:14px; padding:17px 0; border-bottom:1px solid var(--line); }
+  .di-swatch{ width:64px; height:82px; border-radius:2px; flex-shrink:0; }
+  .di-name{ font-size:15px; margin-bottom:4px; }
+  .di-meta{ font-size:11.5px; color:#8a8478; font-family:'IBM Plex Mono',monospace; }
+  .di-remove{ font-size:10.5px; color:var(--plum); font-family:'IBM Plex Mono',monospace; margin-top:8px; background:none; border:none; padding:0; }
+  .drawer-foot{ padding:24px 26px; border-top:1px solid var(--line); }
+  .subtotal-row{ display:flex; justify-content:space-between; margin-bottom:16px; font-family:'IBM Plex Mono',monospace; font-size:14px; }
+  .checkout-btn{ width:100%; background:var(--ink); color:var(--paper); border:none; border-radius:2px; padding:16px; font-family:'IBM Plex Mono',monospace; font-size:13px; }
+  .empty-note{ color:#8a8478; font-size:13.5px; padding:40px 0; text-align:center; }
+
+  /* ---------- TOAST ---------- */
+  .toast{ position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--paper); padding:13px 24px; border-radius:2px; font-family:'IBM Plex Mono',monospace; font-size:12px; opacity:0; pointer-events:none; transition:all .3s ease; z-index:300; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .navlinks, .stage-hint{ display:none; }
+    .hero{ grid-template-columns:1fr; padding-top:130px; }
+    .story{ grid-template-columns:1fr; }
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .stage{ height:400px; }
+  }
+  @media (max-width:560px){
+    .grid{ grid-template-columns:1fr; }
+    .lookbook{ grid-template-columns:repeat(2,1fr); }
+    nav{ padding:16px 20px; }
+    .hero, .shop, .story{ padding-left:20px; padding-right:20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .turntable{ animation:none; }
+    .marquee-track{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo italic">Amara</div>
+    <div class="navlinks">
+      <a href="#shop">Shop</a>
+      <a href="#new">New In</a>
+      <a href="#fit">Fit Guide</a>
+      <a href="#join">Journal</a>
+    </div>
+    <button class="bag-btn" id="bagBtn" aria-label="Open bag">Bag <span class="bag-count" id="bagCount">0</span></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow mono">Resort 2026</span>
+    <h1>Dressed like<br>it's <span class="italic">already</span><br>yours.</h1>
+    <p>Cut for the body that moves, not the one standing still on a fitting stand. Turn any piece before you buy it — see how it falls from every side.</p>
+    <div class="hero-ctas">
+      <button class="cta-primary" onclick="document.getElementById('shop').scrollIntoView()">Shop New In</button>
+      <a class="cta-secondary" href="#fit">Read the fit guide →</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="turntable" id="turntable">
+      <div class="panel bodice has-photo" style="--p1:#5c2a42; --p2:#3d1c2c; --photo:url('wrap-dress.png'); background-position:center top;"></div>
+      <div class="panel sash" style="--sash:#e9ded0; opacity:0;"></div>
+      <div class="panel skirt has-photo" style="--p1:#5c2a42; --p2:#3d1c2c; --photo:url('wrap-dress.png'); background-position:center bottom;"></div>
+      <div class="panel tag">Silk Wrap Dress — Blush</div>
+    </div>
+    <div class="stage-hint">drag to turn — or just wait</div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="mono">Free alterations on made-to-order</span>
+    <span class="mono">Fabric sourced by mill, not by mood board</span>
+    <span class="mono">Sized to real bodies, not sample size</span>
+    <span class="mono">Free alterations on made-to-order</span>
+    <span class="mono">Fabric sourced by mill, not by mood board</span>
+    <span class="mono">Sized to real bodies, not sample size</span>
+  </div>
+</div>
+
+<section class="shop" id="shop">
+  <div class="section-head" id="new">
+    <div>
+      <span class="eyebrow mono">6 pieces · hover to turn</span>
+      <h2>New In</h2>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="Dresses">Dresses</button>
+      <button class="tab" data-cat="Tops">Tops</button>
+      <button class="tab" data-cat="Outerwear">Outerwear</button>
+      <button class="tab" data-cat="Bottoms">Bottoms</button>
+      <button class="tab" data-cat="Knitwear">Knitwear</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="story" id="fit">
+  <div>
+    <span class="eyebrow mono">Fit guide</span>
+    <h2>Fit before fashion</h2>
+    <p>Every silhouette is graded across twelve sizes on real fit models, not scaled from a single sample. If a wrap dress gapes on one body and clings on another, that's a pattern problem — we fix the pattern, not the model.</p>
+    <p>Fabric is chosen for how it behaves in motion: does it cling, does it float, does it hold a pleat through a full day. That's decided before a single stitch.</p>
+  </div>
+  <div class="lookbook">
+    <div class="look-chip" style="background:linear-gradient(160deg,#5c2a42,#3d1c2c);"><span>Silk · Plum</span></div>
+    <div class="look-chip" style="background:linear-gradient(160deg,#241f2b,#100d14);"><span>Wool · Ink</span></div>
+    <div class="look-chip" style="background:linear-gradient(160deg,#e9ded0,#c9b89e);"><span>Linen · Sand</span></div>
+    <div class="look-chip" style="background:linear-gradient(160deg,#d9a8a0,#b98078);"><span>Satin · Blush</span></div>
+    <div class="look-chip" style="background:linear-gradient(160deg,#8a9180,#6b7260);"><span>Knit · Sage</span></div>
+    <div class="look-chip" style="background:linear-gradient(160deg,#3d1c2c,#241f2b);"><span>Crepe · Plum</span></div>
+  </div>
+</section>
+
+<section class="newsletter" id="join">
+  <h2>Join the list</h2>
+  <p>New arrivals, restocks, and fit notes — once a month, never more.</p>
+  <form class="nl-form" onsubmit="event.preventDefault(); showToast('Subscribed — welcome to Amara.'); this.reset();">
+    <input type="email" placeholder="you@email.com" required>
+    <button type="submit">Join</button>
+  </form>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>© 2026 Amara Studio</div>
+    <div>Shipping · Returns · Size guide</div>
+    <div>Instagram · Pinterest</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your bag</h3>
+    <button class="close-btn" id="closeDrawer" aria-label="Close bag">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button class="checkout-btn" onclick="showToast('This is a demo — no real checkout yet.')">Checkout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const products = [
+    { id:1, name:'Silk Wrap Dress', cat:'Dresses', price:228, g1:'#5c2a42', g2:'#3d1c2c', desc:'Bias-cut mulberry silk, self-tie waist.', img:'https://images.pexels.com/photos/754238/pexels-photo-754238.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { id:2, name:'Tailored Blazer', cat:'Outerwear', price:265, g1:'#241f2b', g2:'#100d14', desc:'Italian wool, fully canvassed shoulder.', img:'https://images.pexels.com/photos/13751241/pexels-photo-13751241.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { id:3, name:'Knit Midi Skirt', cat:'Bottoms', price:145, g1:'#e9ded0', g2:'#c9b89e', desc:'Ribbed viscose, fluid A-line drape.', img:'https://images.pexels.com/photos/4690501/pexels-photo-4690501.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { id:4, name:'Satin Cami', cat:'Tops', price:98, g1:'#d9a8a0', g2:'#b98078', desc:'Bias satin, adjustable straps.', img:'https://images.pexels.com/photos/36391328/pexels-photo-36391328.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { id:5, name:'Wide-Leg Trousers', cat:'Bottoms', price:150, g1:'#8a9180', g2:'#6b7260', desc:'High-rise, Japanese twill.', img:'https://images.pexels.com/photos/17135748/pexels-photo-17135748.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { id:6, name:'Cropped Cardigan', cat:'Knitwear', price:135, g1:'#d9a8a0', g2:'#b98078', desc:'Merino-cashmere blend, cropped fit.', img:'https://images.pexels.com/photos/13530968/pexels-photo-13530968.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  ];
+
+  const grid = document.getElementById('grid');
+  let activeCat = 'all';
+
+  function renderGrid(){
+    grid.innerHTML = '';
+    const list = activeCat === 'all' ? products : products.filter(p => p.cat === activeCat);
+    list.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-flip">
+          <div class="face front">
+            <div class="swatch ${p.img ? 'has-photo' : ''}" style="--sg1:${p.g1}; --sg2:${p.g2}; ${p.img ? `--photo:url('${p.img}');` : ''}"><span class="flip-hint mono">hover to turn</span></div>
+            <div class="card-body">
+              <div class="card-cat mono">${p.cat}</div>
+              <div class="card-name display">${p.name}</div>
+              <div class="card-row"><span class="card-price">$${p.price}</span></div>
+            </div>
+          </div>
+          <div class="face back" style="background:linear-gradient(165deg, ${p.g1}, ${p.g2});">
+            <div>
+              <div class="back-title display" style="color:#f8f4ee;">${p.name}</div>
+              <div class="back-desc" style="color:rgba(248,244,238,0.85);">${p.desc}</div>
+              <div class="back-meta" style="color:rgba(248,244,238,0.6);">${p.cat}</div>
+            </div>
+            <div class="card-row">
+              <span class="card-price" style="color:#f8f4ee;">$${p.price}</span>
+              <button class="add-btn" data-id="${p.id}" style="border-color:#f8f4ee; color:#f8f4ee;">Add to bag</button>
+            </div>
+          </div>
+        </div>`;
+      card.querySelector('.add-btn').addEventListener('click', (e) => { e.stopPropagation(); addToBag(p); });
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('tabs').addEventListener('click', e => {
+    if(!e.target.matches('.tab')) return;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+    activeCat = e.target.dataset.cat;
+    renderGrid();
+  });
+
+  renderGrid();
+
+  // ---- Cart ----
+  let bag = [];
+  const bagCount = document.getElementById('bagCount');
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  const drawerItems = document.getElementById('drawerItems');
+  const subtotalEl = document.getElementById('subtotal');
+
+  function addToBag(p){ bag.push(p); updateBag(); showToast(`${p.name} added to bag`); }
+  function removeFromBag(idx){ bag.splice(idx,1); updateBag(); }
+  function updateBag(){
+    bagCount.textContent = bag.length;
+    if(bag.length === 0){
+      drawerItems.innerHTML = '<div class="empty-note">Your bag is empty.</div>';
+    } else {
+      drawerItems.innerHTML = bag.map((p,i) => `
+        <div class="drawer-item">
+          <div class="di-swatch" style="background:linear-gradient(160deg, ${p.g1}, ${p.g2});"></div>
+          <div style="flex:1;">
+            <div class="di-name display">${p.name}</div>
+            <div class="di-meta">${p.cat} · $${p.price}</div>
+            <button class="di-remove" onclick="removeFromBag(${i})">Remove</button>
+          </div>
+        </div>`).join('');
+    }
+    const subtotal = bag.reduce((s,p) => s + p.price, 0);
+    subtotalEl.textContent = '$' + subtotal;
+  }
+  updateBag();
+
+  document.getElementById('bagBtn').addEventListener('click', () => { drawer.classList.add('open'); overlay.classList.add('open'); });
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+  // ---- Toast ----
+  let toastTimer;
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  // ---- Draggable turntable ----
+  const turntable = document.getElementById('turntable');
+  let isDragging = false, startX = 0;
+  turntable.addEventListener('pointerdown', e => {
+    isDragging = true; turntable.classList.add('dragging'); startX = e.clientX;
+    turntable.setPointerCapture(e.pointerId);
+  });
+  turntable.addEventListener('pointermove', e => {
+    if(!isDragging) return;
+    const delta = e.clientX - startX;
+    turntable.style.transform = `rotateY(${delta * 0.5}deg)`;
+  });
+  window.addEventListener('pointerup', () => {
+    if(!isDragging) return;
+    isDragging = false;
+    setTimeout(() => { turntable.classList.remove('dragging'); turntable.style.transform = ''; }, 400);
+  });
+</script>
+
+</body>
+</html>
